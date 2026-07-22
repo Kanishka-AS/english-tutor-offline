@@ -1,0 +1,17 @@
+2026-07-20 03:11:30.815 | INFO     | pipecat:<module>:54 - ᓚᘏᗢ Pipecat 1.5.0 (Python 3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]) ᓚᘏᗢ
+INFO:     Started server process [363]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://localhost:7860 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [363]
+
+🚀 Bot ready!
+   → Open: http://localhost:7860
+   → Enabled transports: telephony, websocket
+   → Disabled transports: daily (install pipecat-ai[daily]), webrtc (install pipecat-ai[webrtc])
+   → Allowed origins: all (no restriction)
+
+Looking for dist directory at: /home/kanish/my-english-tutor/server/.venv/lib/python3.12/site-packages/pipecat_ai_prebuilt/client/dist

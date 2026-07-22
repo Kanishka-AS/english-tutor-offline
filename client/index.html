@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline English Tutor</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🎙️ Offline English Tutor</h1>
+      <p class="subtitle">Fully local &middot; Whisper &middot; Qwen2 &middot; Kokoro</p>
+    </header>
+
+    <section class="status-bar">
+      <div class="status-item">
+        <span class="dot" id="conn-dot"></span>
+        <span id="conn-label">Disconnected</span>
+      </div>
+      <div class="status-item">
+        <span class="dot" id="mic-dot"></span>
+        <span id="mic-label">Mic idle</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button id="connect-btn">Connect</button>
+      <button id="disconnect-btn" disabled>Disconnect</button>
+    </section>
+
+    <section class="transcripts">
+      <div class="panel">
+        <h2>You said</h2>
+        <div class="transcript" id="user-transcript"></div>
+      </div>
+      <div class="panel">
+        <h2>Tutor said</h2>
+        <div class="transcript" id="bot-transcript"></div>
+      </div>
+    </section>
+
+    <footer>
+      <small>Backend: <code id="backend-url">http://localhost:7860</code></small>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

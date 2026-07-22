@@ -1,0 +1,64 @@
+// Reference copy of Pipecat's frame schema, matching
+// pipecat.serializers.protobuf.ProtobufFrameSerializer.
+//
+// IMPORTANT: verify this against the frames.proto shipped inside your
+// installed pipecat-ai package before relying on it in production:
+//
+//   python -c "import pipecat, os; print(os.path.dirname(pipecat.__file__))"
+//   -> look under frames/protobufs/frames.proto
+//
+// The SERIALIZABLE_TYPES map in pipecat/serializers/protobuf.py is:
+//   InterruptionFrame   -> "interruption"
+//   OutputAudioRawFrame -> "audio"
+//   TextFrame           -> "text"
+//   TranscriptionFrame  -> "transcription"
+//   MessageFrame        -> "message"
+//
+// This file is NOT loaded at runtime by fetch/parse — its content is
+// embedded directly as a string in src/proto.js so the client works
+// with zero network access and zero filesystem I/O in the browser.
+
+syntax = "proto3";
+package pipecat;
+
+message TextFrame {
+  uint64 id = 1;
+  string name = 2;
+  string text = 3;
+}
+
+message AudioRawFrame {
+  uint64 id = 1;
+  string name = 2;
+  bytes audio = 3;
+  uint32 sample_rate = 4;
+  uint32 num_channels = 5;
+  optional uint64 pts = 6;
+}
+
+message TranscriptionFrame {
+  uint64 id = 1;
+  string name = 2;
+  string text = 3;
+  string user_id = 4;
+  string timestamp = 5;
+}
+
+message MessageFrame {
+  string data = 1;
+}
+
+message InterruptionFrame {
+  uint64 id = 1;
+  string name = 2;
+}
+
+message Frame {
+  oneof frame {
+    TextFrame text = 1;
+    AudioRawFrame audio = 2;
+    TranscriptionFrame transcription = 3;
+    MessageFrame message = 4;
+    InterruptionFrame interruption = 5;
+  }
+}

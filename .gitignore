@@ -1,0 +1,21 @@
+# Environment files
+.env
+*.env
+
+# Windows metadata
+*:Zone.Identifier
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+.venv/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+
+# README
+**/README.md
